@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>知识图谱控制台</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">KG</div>
+        <div class="title">知识图谱控制台</div>
+      </div>
+      <div class="endpoint">
+        <label for="baseUrl">API 地址</label>
+        <input id="baseUrl" type="text" value="http://localhost:8000" />
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel upload-panel">
+        <h2>上传文件到知识图谱</h2>
+        <p class="hint">选择本地文本文件，上传后将抽取实体与关系并写入 Neo4j。</p>
+        <div class="upload-row">
+          <input id="fileInput" type="file" accept=".txt,.md,.csv,.json,.pdf,.doc,.docx,.html,.rtf,.xml" />
+          <button id="uploadBtn">上传</button>
+        </div>
+        <div id="uploadStatus" class="status"></div>
+      </section>
+
+      <section class="panel qa-panel">
+        <h2>图谱问答</h2>
+        <div class="qa-box">
+          <textarea id="question" rows="3" placeholder="例如：知识图谱和neo4j的关系？"></textarea>
+          <div class="actions">
+            <button id="askBtn">提问</button>
+          </div>
+          <div class="answer">
+            <div class="answer-title">回答</div>
+            <div id="answerText" class="answer-text"></div>
+          </div>
+          <div class="cypher">
+            <div class="cypher-title">生成的 Cypher</div>
+            <pre id="cypherText" class="code"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© 2025 AGI杂货铺</span>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
