@@ -1,0 +1,3 @@
+[submodule "graphRAG/graphrag"]
+	path = graphRAG/graphrag
+	url = git@github.com:microsoft/graphrag.git
